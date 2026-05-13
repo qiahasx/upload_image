@@ -1,0 +1,24 @@
+CREATE TABLE image_entry (
+    id TEXT NOT NULL PRIMARY KEY,
+    local_path TEXT NOT NULL,
+    url TEXT NOT NULL,
+    original_name TEXT NOT NULL,
+    sha256 TEXT,
+    created_at INTEGER NOT NULL
+);
+
+selectAll:
+SELECT *
+FROM image_entry
+ORDER BY created_at DESC;
+
+selectBySha256:
+SELECT *
+FROM image_entry
+WHERE sha256 = ?
+ORDER BY created_at DESC
+LIMIT 1;
+
+insert:
+INSERT OR REPLACE INTO image_entry(id, local_path, url, original_name, sha256, created_at)
+VALUES (?, ?, ?, ?, ?, ?);
